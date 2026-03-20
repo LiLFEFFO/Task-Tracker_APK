@@ -1,0 +1,148 @@
+==========================================
+GUIDA CREAZIONE APP ANDROID CON WEBVIEW
+==========================================
+
+Questa guida spiega passo-passo come creare un'app Android
+che visualizza il tuo sito web usando un WebView.
+
+==========================================
+PASSO 1: CREARE IL PROGETTO
+==========================================
+
+1. Apri Android Studio
+2. Clicca su "New Project"
+3. Seleziona "Empty Views Activity"
+4. Configura il progetto:
+   - Name: TaskTracker
+   - Package name: com.tasktracker.robota
+   - Language: Kotlin
+   - Minimum SDK: API 24 (Android 7.0)
+5. Clicca "Finish"
+
+==========================================
+PASSO 2: CREARE I FILE
+==========================================
+
+Dopo aver creato il progetto, sostituisci/crea questi file:
+
+1. COPIA il contenuto di "MainActivity.kt"
+   → Incolla in: app/src/main/java/com/tasktracker/robota/MainActivity.kt
+
+2. COPIA il contenuto di "activity_main.xml"
+   → Incolla in: app/src/main/res/layout/activity_main.xml
+
+3. COPIA il contenuto di "AndroidManifest.xml"
+   → Incolla in: app/src/main/AndroidManifest.xml
+
+4. COPIA il tuo file "index.html"
+   → Incolla in: app/src/main/assets/index.html
+   (Crea la cartella "assets" se non esiste:
+    tasto destro su app → New → Directory → assets)
+
+==========================================
+PASSO 3: VERIFICARE build.gradle
+==========================================
+
+Apri app/build.gradle e assicurati che ci sia:
+
+android {
+    namespace "com.tasktracker.robota"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.tasktracker.robota"
+        minSdk 24
+        targetSdk 34
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+}
+
+==========================================
+PASSO 4: AGGIUNGERE ICONE (opzionale)
+==========================================
+
+Se vuoi usare un'icona personalizzata:
+
+1. Vai nella cartella app/src/main/res
+2. Trova le cartelle mipmap-hdpi, mipmap-mdpi, mipmap-xhdpi, mipmap-xxhdpi, mipmap-xxxhdpi
+3. In ogni cartella, sostituisci ic_launcher.png e ic_launcher_round.png
+   con le tue immagini (formato PNG)
+
+==========================================
+PASSO 5: COMPILARE E TESTARE
+==========================================
+
+1. Collega il tuo telefono Android al PC (con debug USB attivo)
+   OPPURE usa un emulatore
+
+2. Per attivare il debug USB sul telefono:
+   - Impostazioni → Info sul telefono → tocca 7 volte "Numero build"
+   - Torna a Impostazioni → Opzioni sviluppatore → Debug USB (attivalo)
+
+3. In Android Studio, clicca il pulsante verde ▶ (Run)
+
+4. Seleziona il tuo dispositivo dalla lista
+
+5. L'app si installerà e si avvierà
+
+==========================================
+PASSO 6: GENERARE L'APK
+==========================================
+
+Per creare un file APK installabile:
+
+1. Menu → Build → Build Bundle(s) / APK(s) → Build APK(s)
+
+2. Attendi la compilazione
+
+3. Clicca "locate" nel popup per aprire la cartella con l'APK
+
+4. Il file si trova in:
+   app/build/outputs/apk/debug/app-debug.apk
+
+5. Copia l'APK sul telefono e installalo
+
+==========================================
+NOTE IMPORTANTI
+==========================================
+
+- Il parametro domStorageEnabled = true è FONDAMENTALE
+  per far funzionare localStorage nel WebView
+
+- Il parametro FLAG_SECURE impedisce screenshot/registrazione schermo
+
+- L'app funziona OFFLINE dopo la prima caricamento
+
+- Per aggiornare il sito, modifica index.html nella cartella assets
+  e ricompila l'app
+
+==========================================
+RISOLUZIONE PROBLEMI
+==========================================
+
+PROBLEMA: Schermata bianca
+SOLUZIONE: Verifica che index.html sia nella cartella assets
+
+PROBLEMA: localStorage non funziona
+SOLUZIONE: Assicurati che domStorageEnabled = true sia nel codice
+
+PROBLEMA: JavaScript non funziona
+SOLUZIONE: Verifica che javaScriptEnabled = true sia nel codice
+
+PROBLEMA: Errore "Cleartext HTTP traffic not permitted"
+SOLUZIONE: Se il sito è online, usa https:// invece di http://
+  OPPURE aggiungi android:usesCleartextTraffic="true" 
+  nel tag <application> di AndroidManifest.xml
+
+==========================================
